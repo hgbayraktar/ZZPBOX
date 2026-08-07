@@ -143,7 +143,7 @@ export function useFactuurForm() {
   }
 
   function berekenRegelTotaal(regel: FactuurRegel): number {
-    return parseFloat(regel.aantal || '0') * parseFloat(regel.prijs?.replace(',', '.') || '0');
+    return parseFloat((regel.aantal || '0').replace(',', '.')) * parseFloat(regel.prijs?.replace(',', '.') || '0');
   }
 
   function berekenBtw(regel: FactuurRegel): number {

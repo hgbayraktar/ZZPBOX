@@ -125,7 +125,7 @@ export function useOfferteForm() {
   }
 
   function berekenRegelTotaal(regel: OfferteRegel): number {
-    return parseFloat(regel.aantal || '0') * parseFloat(regel.prijs?.replace(',', '.') || '0');
+    return parseFloat((regel.aantal || '0').replace(',', '.')) * parseFloat(regel.prijs?.replace(',', '.') || '0');
   }
 
   function berekenBtw(regel: OfferteRegel): number {
@@ -199,10 +199,10 @@ export function useOfferteForm() {
 
               const regelsBtw21 = regelsVoorFactuur.filter((r: OfferteRegel) => r.btw === '21%');
               const regelsBtw9 = regelsVoorFactuur.filter((r: OfferteRegel) => r.btw === '9%');
-              const btw21 = regelsBtw21.reduce((s: number, r: OfferteRegel) => s + parseFloat(r.aantal || '0') * parseFloat(r.prijs?.replace(',', '.') || '0') * 0.21, 0);
-              const btw9 = regelsBtw9.reduce((s: number, r: OfferteRegel) => s + parseFloat(r.aantal || '0') * parseFloat(r.prijs?.replace(',', '.') || '0') * 0.09, 0);
+              const btw21 = regelsBtw21.reduce((s: number, r: OfferteRegel) => s + parseFloat((r.aantal || '0').replace(',', '.')) * parseFloat(r.prijs?.replace(',', '.') || '0') * 0.21, 0);
+              const btw9 = regelsBtw9.reduce((s: number, r: OfferteRegel) => s + parseFloat((r.aantal || '0').replace(',', '.')) * parseFloat(r.prijs?.replace(',', '.') || '0') * 0.09, 0);
               const totaalBtwBedrag = btw21 + btw9;
-              const subtotaalBedrag = regelsVoorFactuur.reduce((s: number, r: OfferteRegel) => s + parseFloat(r.aantal || '0') * parseFloat(r.prijs?.replace(',', '.') || '0'), 0);
+              const subtotaalBedrag = regelsVoorFactuur.reduce((s: number, r: OfferteRegel) => s + parseFloat((r.aantal || '0').replace(',', '.')) * parseFloat(r.prijs?.replace(',', '.') || '0'), 0);
 
               await transactieToevoegen({
                 omschrijving: `Factuur ${factuurNr} — ${offerte.klantNaam}`,

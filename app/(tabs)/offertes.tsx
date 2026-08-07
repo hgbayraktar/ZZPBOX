@@ -260,7 +260,7 @@ export default function OffertesScherm() {
                     <Text style={{ color: '#666', fontSize: 12 }}>{r.aantal}x · {r.btw} · per {r.eenheid}</Text>
                   </View>
                   <Text style={{ color: '#C9A84C', fontSize: 13, fontWeight: '700' }}>
-                    {euro(parseFloat(r.aantal || '0') * parseFloat(r.prijs?.replace(',', '.') || '0'))}
+                    {euro(parseFloat((r.aantal || '0').replace(',', '.')) * parseFloat(r.prijs?.replace(',', '.') || '0'))}
                   </Text>
                 </View>
               ))}

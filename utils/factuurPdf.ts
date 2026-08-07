@@ -6,7 +6,7 @@ export function factuurHtml(factuur: any, bedrijf: any, logo: string | null): st
   const euro = (b: number) => `€ ${b.toFixed(2).replace('.', ',')}`;
 
   function berekenRegel(r: FactuurRegel): number {
-    return parseFloat(r.aantal || '0') * parseFloat(r.prijs?.replace(',', '.') || '0');
+    return parseFloat((r.aantal || '0').replace(',', '.')) * parseFloat(r.prijs?.replace(',', '.') || '0');
   }
 
   function berekenBtw(r: FactuurRegel): number {

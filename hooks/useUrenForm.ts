@@ -303,7 +303,7 @@ export function useUrenForm() {
         eenheid: 'uur',
       }));
 
-    const subtotaal = regels.reduce((s, r) => s + parseFloat(r.aantal) * parseFloat(r.prijs), 0);
+    const subtotaal = regels.reduce((s, r) => s + parseFloat((r.aantal || '0').replace(',', '.')) * parseFloat((r.prijs || '0').replace(',', '.')), 0);
     let btwBedrag = 0;
     if (factuurBtw === '21%') btwBedrag = subtotaal * 0.21;
     else if (factuurBtw === '9%') btwBedrag = subtotaal * 0.09;
