@@ -13,7 +13,7 @@
       "bundleIdentifier": "nl.zzpbox.app",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "NSUserTrackingUsageDescription": "We use this to show you relevant ads and improve your experience."
+        "NSUserTrackingUsageDescription": "We gebruiken dit om u relevante advertenties te tonen en uw ervaring te verbeteren."
       },
       "entitlements": {
         "aps-environment": "production",
