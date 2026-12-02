@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZZPBox – boekhoud- en factuurapp voor zzp'ers | iOS en Android</title>
+<meta name="description" content="ZZPBox is de boekhoudapp voor zzp'ers in Nederland: inkomsten en uitgaven bijhouden, offertes en facturen als PDF versturen en je btw per kwartaal zien. Gratis te proberen op iPhone en Android.">
+<link rel="canonical" href="https://zzpbox.nl/">
+<meta name="theme-color" content="#003DA5">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6761296259">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="ZZPBox">
+<meta property="og:title" content="ZZPBox – boekhoud- en factuurapp voor zzp'ers">
+<meta property="og:description" content="Inkomsten, uitgaven, offertes, facturen en btw per kwartaal. In één app op je telefoon.">
+<meta property="og:url" content="https://zzpbox.nl/">
+<meta property="og:image" content="https://zzpbox.nl/icon-512.png">
+<link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"ZZPBox",
+  "url":"https://zzpbox.nl/",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"iOS, Android",
+  "inLanguage":"nl",
+  "description":"Boekhoud- en factuurapp voor zzp'ers in Nederland: inkomsten en uitgaven, offertes, facturen als PDF en btw-overzicht per kwartaal.",
+  "downloadUrl":["https://apps.apple.com/nl/app/zzpbox/id6761296259","https://play.google.com/store/apps/details?id=nl.zzpbox.app"],
+  "offers":[
+    {"@type":"Offer","name":"Gratis","price":"0","priceCurrency":"EUR"},
+    {"@type":"Offer","name":"Premium maandelijks","price":"7.99","priceCurrency":"EUR"},
+    {"@type":"Offer","name":"Premium kwartaal","price":"19.99","priceCurrency":"EUR"},
+    {"@type":"Offer","name":"Premium jaarlijks","price":"69.99","priceCurrency":"EUR"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Doe ik met ZZPBox mijn btw-aangifte?","acceptedAnswer":{"@type":"Answer","text":"ZZPBox rekent per kwartaal uit hoeveel btw je hebt ontvangen en betaald, en wat je moet afdragen of terugkrijgt. De aangifte zelf doe je in Mijn Belastingdienst Zakelijk; de bedragen neem je over uit het overzicht in de app."}},
+    {"@type":"Question","name":"Werkt ZZPBox op iPhone en Android?","acceptedAnswer":{"@type":"Answer","text":"Ja. ZZPBox staat in de App Store en in Google Play."}},
+    {"@type":"Question","name":"Waar staan mijn gegevens?","acceptedAnswer":{"@type":"Answer","text":"Je gegevens worden versleuteld opgeslagen op servers in de EU. Wij verkopen je gegevens nooit aan derden."}},
+    {"@type":"Question","name":"Hoe zeg ik mijn abonnement op?","acceptedAnswer":{"@type":"Answer","text":"Je zegt op via de App Store of Google Play. Je Premium blijft actief tot het einde van de periode die je al hebt betaald."}},
+    {"@type":"Question","name":"Vervangt ZZPBox een boekhouder?","acceptedAnswer":{"@type":"Answer","text":"Nee. ZZPBox is een hulpmiddel om je administratie bij te houden. Voor fiscaal advies ga je naar een boekhouder of belastingadviseur."}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+
+<header class="kop">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="ZZPBox, naar de homepage"><img src="/icon.svg" alt="" width="36" height="36">ZZPBox</a>
+    <nav class="nav" aria-label="Hoofdmenu">
+      <a href="#functies">Functies</a>
+      <a href="#prijzen">Prijzen</a>
+      <a href="#vragen">Vragen</a>
+      <a class="knop-klein" href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhoud">
+<section class="hero" aria-labelledby="hero-titel">
+  <div class="wrap">
+    <div class="hero-tekst">
+      <h1 id="hero-titel">Je zzp-administratie, in je broekzak.</h1>
+      <p class="lead">Houd inkomsten en uitgaven bij, stuur offertes en facturen als PDF en zie per kwartaal precies hoeveel btw je moet afdragen. Gemaakt voor zelfstandigen in Nederland.</p>
+      <div class="winkels" id="download">
+        <a class="winkel" href="https://apps.apple.com/nl/app/zzpbox/id6761296259" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.73c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.19-1.73-1.36-.14-2.65.8-3.34.8-.7 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.2 1.1-.04 1.52-.71 2.85-.71s1.71.71 2.88.69c1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.2-2.48-.02-.01-2.3-.88-2.31-3.52zM14.17 6.27c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.7-.93 2.7.98.08 1.98-.5 2.59-1.24z"/></svg>
+          <span><small>Download in de</small>App Store</span>
+        </a>
+        <a class="winkel" href="https://play.google.com/store/apps/details?id=nl.zzpbox.app" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.36-.2-.6-.6-.6-1.07V3.27c0-.47.24-.87.6-1.07z"/><path fill="#FBBC04" d="m16.6 15.2-3.2-3.2 3.2-3.2 3.67 2.1c.98.57.98 1.63 0 2.2z"/><path fill="#4285F4" d="M16.6 8.8 13.4 12 3.6 2.2c.3-.17.68-.2 1.04 0z"/><path fill="#EA4335" d="M16.6 15.2 4.64 21.99c-.36.2-.74.17-1.04 0L13.4 12z"/></svg>
+          <span><small>Ontdek het op</small>Google Play</span>
+        </a>
+      </div>
+      <p class="hero-noot">Gratis te gebruiken. Premium vanaf € 5,83 per maand.</p>
+    </div>
+
+    <div class="factuur-stage" aria-label="Voorbeeld van een factuur gemaakt met ZZPBox" role="img">
+      <div class="factuur" aria-hidden="true">
+        <div class="factuur-kop">
+          <div><strong>Factuur</strong><br><span style="color:var(--grijs)">Studio Jansen Ontwerp</span></div>
+          <div class="meta num">FAC-2026-014<br>2 december 2026<br>Betalen binnen 14 dagen</div>
+        </div>
+        <p class="aan"><b>Bakkerij De Molen B.V.</b><br>Hoofdstraat 12, Nijmegen</p>
+        <table>
+          <thead><tr><th>Omschrijving</th><th>Bedrag</th></tr></thead>
+          <tbody>
+            <tr><td>Logo-ontwerp en huisstijl</td><td>€ 1.200,00</td></tr>
+            <tr><td>Menukaart, 2 correctierondes</td><td>€ 450,00</td></tr>
+          </tbody>
+          <tbody class="tot">
+            <tr><td>Subtotaal</td><td>€ 1.650,00</td></tr>
+            <tr><td>Btw 21%</td><td>€ 346,50</td></tr>
+            <tr class="eind"><td>Totaal</td><td>€ 1.996,50</td></tr>
+          </tbody>
+        </table>
+        <div class="stempel" id="stempel">Verstuurd als PDF</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="deadline" aria-live="polite">
+  <div class="wrap" id="deadline">
+    <strong>Btw-aangifte per kwartaal</strong>
+    <span>Bij elke aangifte staan je bedragen al klaar in ZZPBox.</span>
+  </div>
+</div>
+
+<section class="functies" id="functies" aria-labelledby="functies-titel">
+  <div class="wrap">
+    <div class="sectie-kop">
+      <h2 id="functies-titel">Alles voor je administratie, in één app</h2>
+      <p>Geen los Excel-bestand, geen map vol bonnetjes. Je voert in wat er binnenkomt en uitgaat, ZZPBox houdt de rest bij.</p>
+    </div>
+    <div class="groepen">
+      <div class="groep">
+        <h3>Geld in en uit</h3>
+        <ul>
+          <li><b>Inkomsten en uitgaven.</b> Voer een bedrag in met categorie, btw-tarief en datum. Alles staat per periode op een rij.</li>
+          <li><b>Categorieën.</b> Gebaseerd op de Nederlandse boekhoudindeling en aan te passen aan je eigen bedrijf.</li>
+          <li><b>Urenregistratie.</b> Houd je gewerkte uren bij per klant of project.</li>
+        </ul>
+      </div>
+      <div class="groep">
+        <h3>Klanten en facturen</h3>
+        <ul>
+          <li><b>Facturen.</b> Met je eigen bedrijfsgegevens en logo, als PDF te delen via WhatsApp, e-mail of Drive.</li>
+          <li><b>Offertes.</b> Met eigen nummering, zoals OFR0001. Gaat de klant akkoord, dan maak je er met één tik een factuur van.</li>
+          <li><b>Klanten en producten.</b> Bewaar klantgegevens met KvK- en btw-nummer, en je vaste producten en diensten.</li>
+        </ul>
+      </div>
+      <div class="groep">
+        <h3>Btw en overzicht</h3>
+        <ul>
+          <li><b>Btw per kwartaal.</b> Je ziet direct wat je moet afdragen aan de Belastingdienst of terugkrijgt.</li>
+          <li><b>Dashboard en rapportage.</b> Omzet, kosten en resultaat per maand, kwartaal of jaar.</li>
+        </ul>
+      </div>
+      <div class="groep">
+        <h3>Veilig</h3>
+        <ul>
+          <li><b>Opslag in de EU.</b> Je gegevens worden versleuteld opgeslagen en verzonden.</li>
+          <li><b>Alleen van jou.</b> Je hebt alleen toegang tot je eigen gegevens, en wij verkopen ze nooit aan derden.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flow" aria-labelledby="flow-titel">
+  <div class="wrap">
+    <div class="sectie-kop">
+      <h2 id="flow-titel">Van offerte tot btw-overzicht</h2>
+      <p>Zo loopt een opdracht door ZZPBox.</p>
+    </div>
+    <ol class="stappen">
+      <li><h3>Offerte maken</h3><p>Kies de klant, zet je diensten erop en verstuur <span class="code">OFR0001</span> als PDF.</p></li>
+      <li><h3>Akkoord? Factuur</h3><p>Zet de geaccepteerde offerte met één tik om naar een factuur.</p></li>
+      <li><h3>Factuur delen</h3><p>Stuur de PDF via WhatsApp of e-mail, of print hem uit.</p></li>
+      <li><h3>Btw staat klaar</h3><p>De btw van de factuur telt automatisch mee in je kwartaaloverzicht.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="prijzen" id="prijzen" aria-labelledby="prijzen-titel">
+  <div class="wrap">
+    <div class="sectie-kop">
+      <h2 id="prijzen-titel">Begin gratis, stap over wanneer je wilt</h2>
+      <p>Je betaalt via de App Store of Google Play en kunt opzeggen wanneer je wilt.</p>
+    </div>
+    <div class="periode" role="group" aria-label="Betaalperiode Premium">
+      <button type="button" data-p="maand" aria-pressed="false">Maandelijks</button>
+      <button type="button" data-p="kwartaal" aria-pressed="false">Per kwartaal <span class="korting">−17%</span></button>
+      <button type="button" data-p="jaar" aria-pressed="true">Per jaar <span class="korting">−27%</span></button>
+    </div>
+    <div class="plannen">
+      <div class="plan">
+        <h3>Gratis</h3>
+        <p class="wie">Om ZZPBox uit te proberen</p>
+        <div class="bedrag num">€ 0 <small>per maand</small></div>
+        <p class="afrekening">Geen creditcard nodig</p>
+        <ul>
+          <li>3 invoeren per dag, 20 per maand</li>
+          <li>Maximaal 3 klanten en 5 producten</li>
+          <li>Dashboard en rapportage</li>
+          <li class="niet">Facturen, offertes en PDF</li>
+          <li class="niet">Zonder advertenties</li>
+        </ul>
+        <a class="knop" href="#download">Gratis downloaden</a>
+      </div>
+      <div class="plan premium">
+        <h3>Premium</h3>
+        <p class="wie">Voor je volledige administratie</p>
+        <div class="bedrag num" id="bedrag">€ 5,83 <small>per maand</small></div>
+        <p class="afrekening num" id="afrekening">€ 69,99 per jaar, jaarlijks opzegbaar</p>
+        <ul>
+          <li>Onbeperkt invoeren, klanten en producten</li>
+          <li>Facturen en offertes</li>
+          <li>PDF delen en printen</li>
+          <li>Je eigen logo op facturen</li>
+          <li>Zonder advertenties</li>
+        </ul>
+        <a class="knop" href="#download">Download en kies Premium</a>
+      </div>
+    </div>
+    <p class="prijs-noot">Prijzen inclusief btw. Bij nieuwe abonnementen geldt een herroepingsrecht van 14 dagen.</p>
+  </div>
+</section>
+
+<section class="vragen" id="vragen" aria-labelledby="vragen-titel">
+  <div class="wrap">
+    <div class="sectie-kop">
+      <h2 id="vragen-titel">Veelgestelde vragen</h2>
+      <p>Staat je vraag er niet bij? Mail naar <a href="mailto:support@zzpbox.nl">support@zzpbox.nl</a>.</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Doe ik met ZZPBox mijn btw-aangifte?</summary>
+        <p>ZZPBox rekent per kwartaal uit hoeveel btw je hebt ontvangen en betaald, en wat je moet afdragen of terugkrijgt. De aangifte zelf doe je in Mijn Belastingdienst Zakelijk; de bedragen neem je over uit het overzicht in de app.</p>
+      </details>
+      <details>
+        <summary>Werkt ZZPBox op iPhone en Android?</summary>
+        <p>Ja. ZZPBox staat in de <a href="https://apps.apple.com/nl/app/zzpbox/id6761296259" rel="noopener">App Store</a> en in <a href="https://play.google.com/store/apps/details?id=nl.zzpbox.app" rel="noopener">Google Play</a>.</p>
+      </details>
+      <details>
+        <summary>Waar staan mijn gegevens?</summary>
+        <p>Je gegevens worden versleuteld opgeslagen op servers in de EU. Wij verkopen je gegevens nooit aan derden. Lees meer in ons <a href="/privacy">privacybeleid</a>.</p>
+      </details>
+      <details>
+        <summary>Hoe zeg ik mijn abonnement op?</summary>
+        <p>Je zegt op via de App Store of Google Play. Je Premium blijft actief tot het einde van de periode die je al hebt betaald.</p>
+      </details>
+      <details>
+        <summary>Vervangt ZZPBox een boekhouder?</summary>
+        <p>Nee. ZZPBox is een hulpmiddel om je administratie bij te houden. Voor fiscaal advies ga je naar een boekhouder of belastingadviseur.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="slot" aria-labelledby="slot-titel">
+  <div class="wrap">
+    <h2 id="slot-titel">Probeer ZZPBox gratis op je telefoon.</h2>
+    <div class="winkels">
+      <a class="winkel" href="https://apps.apple.com/nl/app/zzpbox/id6761296259" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.73c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.19-1.73-1.36-.14-2.65.8-3.34.8-.7 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.2 1.1-.04 1.52-.71 2.85-.71s1.71.71 2.88.69c1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.2-2.48-.02-.01-2.3-.88-2.31-3.52zM14.17 6.27c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.7-.93 2.7.98.08 1.98-.5 2.59-1.24z"/></svg>
+        <span><small>Download in de</small>App Store</span>
+      </a>
+      <a class="winkel" href="https://play.google.com/store/apps/details?id=nl.zzpbox.app" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.2 13.4 12l-9.8 9.8c-.36-.2-.6-.6-.6-1.07V3.27c0-.47.24-.87.6-1.07z"/><path fill="#FBBC04" d="m16.6 15.2-3.2-3.2 3.2-3.2 3.67 2.1c.98.57.98 1.63 0 2.2z"/><path fill="#4285F4" d="M16.6 8.8 13.4 12 3.6 2.2c.3-.17.68-.2 1.04 0z"/><path fill="#EA4335" d="M16.6 15.2 4.64 21.99c-.36.2-.74.17-1.04 0L13.4 12z"/></svg>
+        <span><small>Ontdek het op</small>Google Play</span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="voet">
+  <div class="wrap">
+    <div>© 2026 ZZPBox, H. Bayraktar<br>Een product van Regelix, KvK 61803499</div>
+    <div><a href="/privacy">Privacybeleid</a><a href="/voorwaarden">Algemene voorwaarden</a><a href="mailto:support@zzpbox.nl">support@zzpbox.nl</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Prijzen: toggle betaalperiode
+  var P={maand:["€ 7,99","Maandelijks opzegbaar"],kwartaal:["€ 6,66","€ 19,99 per kwartaal, elk kwartaal opzegbaar"],jaar:["€ 5,83","€ 69,99 per jaar, jaarlijks opzegbaar"]};
+  var knoppen=document.querySelectorAll(".periode button");
+  knoppen.forEach(function(b){b.addEventListener("click",function(){
+    knoppen.forEach(function(k){k.setAttribute("aria-pressed",k===b?"true":"false")});
+    var p=P[b.dataset.p];
+    document.getElementById("bedrag").innerHTML=p[0]+' <small>per maand</small>';
+    document.getElementById("afrekening").textContent=p[1];
+  })});
+
+  // Volgende btw-deadline (kwartaalaangifte: einde van de maand na het kwartaal)
+  var nu=new Date(); nu.setHours(0,0,0,0);
+  var j=nu.getFullYear(), d=null, kw=null, kwJaar=null;
+  var lijst=[[j,0,31,4,j-1],[j,3,30,1,j],[j,6,31,2,j],[j,9,31,3,j],[j+1,0,31,4,j]];
+  for(var i=0;i<lijst.length;i++){var x=new Date(lijst[i][0],lijst[i][1],lijst[i][2]); if(x>=nu){d=x;kw=lijst[i][3];kwJaar=lijst[i][4];break;}}
+  if(d){
+    var dagen=Math.round((d-nu)/864e5);
+    var datum=d.toLocaleDateString("nl-NL",{day:"numeric",month:"long",year:"numeric"});
+    document.getElementById("deadline").innerHTML='<strong>Btw-aangifte Q'+kw+' '+kwJaar+': uiterlijk '+datum+'</strong>'+
+      '<span><span class="dagen">'+(dagen===0?'vandaag':'nog '+dagen+(dagen===1?' dag':' dagen'))+'</span>. In ZZPBox staan je bedragen al klaar.</span>';
+  }
+
+  // Stempel op de factuur
+  var s=document.getElementById("stempel");
+  if(s){setTimeout(function(){s.classList.add("zet")},700)}
+})();
+</script>
+</body>
+</html>
