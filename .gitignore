@@ -42,4 +42,5 @@ app-example
 /ios
 /android
 GoogleService-Info.plist
-.env 
+.env
+google-play-service-account.json 
