@@ -14,6 +14,8 @@ import {
 } from 'react-native';
 import { gebruikCategorieën, gebruikGebruiker, gebruikPakket, gebruikTransacties } from '../../hooks/gebruikData';
 import { isoNaarNl } from '../../utils/datum';
+import { BONUS_PER_ADVERTENTIE, MAX_PER_DAG, beloningBeschikbaar, bekekenVandaag, toonBeloningReclame, verdiendeBonus } from '../../utils/beloningReclame';
+import { toonTussenReclame } from '../../utils/tussenReclame';
 
 function escHtml(s: string | null | undefined): string {
   return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -57,8 +59,39 @@ export default function TransactiesScherm() {
   const dagTransacties = transacties.filter(t => t.datum?.startsWith(vandaag));
   const maandTransacties = transacties.filter(t => t.datum?.startsWith(dezeMaand));
 
-  const dagLimiet = pakket === 'gratis' ? 3 : Infinity;
-  const maandLimiet = pakket === 'gratis' ? 20 : Infinity;
+  const [bonus, setBonus] = useState({ dag: 0, maand: 0 });
+  const [bonusVandaagBekeken, setBonusVandaagBekeken] = useState(0);
+  useEffect(() => {
+    if (pakket !== 'gratis') return;
+    verdiendeBonus(vandaag, dezeMaand).then(setBonus);
+    bekekenVandaag(vandaag).then(setBonusVandaagBekeken);
+  }, [pakket, vandaag, dezeMaand]);
+
+  const dagLimiet = pakket === 'gratis' ? 3 + bonus.dag : Infinity;
+  const maandLimiet = pakket === 'gratis' ? 20 + bonus.maand : Infinity;
+
+  function limietBereikt(titel: string, tekst: string) {
+    const knoppen: { text: string; style?: 'cancel'; onPress?: () => void }[] = [
+      { text: 'Annuleren', style: 'cancel' },
+    ];
+    if (beloningBeschikbaar() && bonusVandaagBekeken < MAX_PER_DAG) {
+      knoppen.push({
+        text: `🎬 Bekijk advertentie (+${BONUS_PER_ADVERTENTIE})`,
+        onPress: async () => {
+          const verdiend = await toonBeloningReclame(vandaag, dezeMaand);
+          if (verdiend) {
+            setBonus(await verdiendeBonus(vandaag, dezeMaand));
+            setBonusVandaagBekeken(await bekekenVandaag(vandaag));
+            Alert.alert('Bedankt!', `Je hebt ${BONUS_PER_ADVERTENTIE} extra invoeren voor vandaag.`);
+          } else {
+            Alert.alert('Geen advertentie', 'Er is nu geen advertentie beschikbaar. Probeer het later opnieuw.');
+          }
+        },
+      });
+    }
+    knoppen.push({ text: 'Upgraden', onPress: () => router.push('/(tabs)/abonnement') });
+    Alert.alert(titel, tekst, knoppen);
+  }
 
   const inkomsten = transacties.filter(t => t.soort === 'inkomst');
   const uitgaven = transacties.filter(t => t.soort === 'uitgave');
@@ -82,17 +115,11 @@ export default function TransactiesScherm() {
   function nieuweTransactie(type: 'inkomst' | 'uitgave') {
     if (pakket === 'gratis') {
       if (dagTransacties.length >= dagLimiet) {
-        Alert.alert('Daglimiet bereikt', 'Maximum van 3 invoeren per dag bereikt.', [
-          { text: 'Annuleren', style: 'cancel' },
-          { text: 'Upgraden', onPress: () => router.push('/(tabs)/abonnement') }
-        ]);
+        limietBereikt('Daglimiet bereikt', `Maximum van ${dagLimiet} invoeren per dag bereikt.`);
         return;
       }
       if (maandTransacties.length >= maandLimiet) {
-        Alert.alert('Maandlimiet bereikt', 'Maximum van 20 invoeren per maand bereikt.', [
-          { text: 'Annuleren', style: 'cancel' },
-          { text: 'Upgraden', onPress: () => router.push('/(tabs)/abonnement') }
-        ]);
+        limietBereikt('Maandlimiet bereikt', `Maximum van ${maandLimiet} invoeren per maand bereikt.`);
         return;
       }
     }
@@ -109,12 +136,12 @@ export default function TransactiesScherm() {
     if (pakket === 'gratis') {
       if (dagTransacties.length >= dagLimiet) {
         setModalZichtbaar(false);
-        Alert.alert('Daglimiet bereikt', 'Maximum van 3 invoeren per dag bereikt.');
+        limietBereikt('Daglimiet bereikt', `Maximum van ${dagLimiet} invoeren per dag bereikt.`);
         return;
       }
       if (maandTransacties.length >= maandLimiet) {
         setModalZichtbaar(false);
-        Alert.alert('Maandlimiet bereikt', 'Maximum van 20 invoeren per maand bereikt.');
+        limietBereikt('Maandlimiet bereikt', `Maximum van ${maandLimiet} invoeren per maand bereikt.`);
         return;
       }
     }
@@ -135,6 +162,8 @@ export default function TransactiesScherm() {
         datum: new Date().toISOString().split('T')[0],
       });
       setModalZichtbaar(false);
+      // Rustpunt: de invoer is opgeslagen, nu mag een tussenadvertentie (max. eens per 3 min)
+      if (pakket === 'gratis') toonTussenReclame();
     } catch (e) {
       Alert.alert('Fout', 'Kon transactie niet opslaan. Probeer opnieuw.');
     } finally {

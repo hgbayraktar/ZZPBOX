@@ -1,4 +1,5 @@
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
 import {
   ActivityIndicator,
   ScrollView,
@@ -10,6 +11,7 @@ import {
 import { gebruikGebruiker, gebruikPakket, gebruikTransacties } from '../../hooks/gebruikData';
 import { isoNaarNl } from '../../utils/datum';
 import { ReclameBanner } from '../../components/ReclameBanner';
+import { verdiendeBonus } from '../../utils/beloningReclame';
 
 export default function DashboardScherm() {
   const router = useRouter();
@@ -42,8 +44,16 @@ export default function DashboardScherm() {
     .sort((a, b) => (b.aangemaaktOp || '').localeCompare(a.aangemaaktOp || ''))
     .slice(0, 5);
 
-  const dagLimiet = 3;
-  const maandLimiet = 20;
+  // Extra invoeren verdiend met beloningsadvertenties tellen mee in de limiet
+  const [bonus, setBonus] = useState({ dag: 0, maand: 0 });
+  useFocusEffect(
+    useCallback(() => {
+      if (pakket === 'gratis') verdiendeBonus(vandaag, dezeMaand).then(setBonus);
+    }, [pakket, vandaag, dezeMaand])
+  );
+
+  const dagLimiet = 3 + bonus.dag;
+  const maandLimiet = 20 + bonus.maand;
 
   function euro(b: number) {
     return `€ ${b.toFixed(2).replace('.', ',')}`;

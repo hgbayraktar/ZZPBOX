@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Platform, StyleProp, View, ViewStyle } from 'react-native';
+import { StyleProp, View, ViewStyle } from 'react-native';
+import { reclameEenheid } from '../constants/reclame';
 import { startReclame } from '../utils/reclame';
-
-const IOS_BANNER_ID = 'ca-app-pub-1924459116813725/1234639356';
-const ANDROID_BANNER_ID = 'ca-app-pub-1924459116813725/6431125719';
 
 let BannerAdComp: any = null;
 let BannerAdSizeConst: any = null;
@@ -20,9 +18,7 @@ function laadAdMob(): Promise<boolean> {
           if (!(await startReclame(mod))) return resolve(false);
           BannerAdComp = mod.BannerAd;
           BannerAdSizeConst = mod.BannerAdSize;
-          bannerId = __DEV__
-            ? mod.TestIds.BANNER
-            : Platform.OS === 'ios' ? IOS_BANNER_ID : ANDROID_BANNER_ID;
+          bannerId = __DEV__ ? mod.TestIds.BANNER : reclameEenheid('banner');
           resolve(true);
         } catch (fout) {
           console.warn('[reclame] AdMob laden mislukt', fout);
