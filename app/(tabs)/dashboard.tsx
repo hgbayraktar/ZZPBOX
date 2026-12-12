@@ -1,8 +1,6 @@
-import { BannerAd, BannerAdSize, TestIds } from 'react-native-google-mobile-ads';
 import { useRouter } from 'expo-router';
 import {
   ActivityIndicator,
-  Platform,
   ScrollView,
   StatusBar,
   StyleSheet, Text,
@@ -11,12 +9,7 @@ import {
 } from 'react-native';
 import { gebruikGebruiker, gebruikPakket, gebruikTransacties } from '../../hooks/gebruikData';
 import { isoNaarNl } from '../../utils/datum';
-
-const IOS_BANNER_ID = 'ca-app-pub-1924459116813725/1234639356';
-const ANDROID_BANNER_ID = 'ca-app-pub-1924459116813725/6431125719';
-const BANNER_ID = __DEV__
-  ? TestIds.BANNER
-  : Platform.OS === 'ios' ? IOS_BANNER_ID : ANDROID_BANNER_ID;
+import { ReclameBanner } from '../../components/ReclameBanner';
 
 export default function DashboardScherm() {
   const router = useRouter();
@@ -242,13 +235,7 @@ export default function DashboardScherm() {
       </ScrollView>
 
       {pakket === 'gratis' && (
-        <View style={stijlen.reclameBanner}>
-          <BannerAd
-            unitId={BANNER_ID}
-            size={BannerAdSize.BANNER}
-            requestOptions={{ requestNonPersonalizedAdsOnly: true }}
-          />
-        </View>
+        <ReclameBanner style={stijlen.reclameBanner} />
       )}
 
       <View style={stijlen.ondersteNavigatie}>
